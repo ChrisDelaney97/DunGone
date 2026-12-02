@@ -1,0 +1,37 @@
+[gd_scene format=3 uid="uid://bw7ujwjyqud8u"]
+
+[ext_resource type="PackedScene" uid="uid://bl78hm875wh63" path="res://assets/art/_models/DungunGreatsword_Export.glb" id="1_l28po"]
+[ext_resource type="PackedScene" uid="uid://daf5flrjo4irj" path="res://source/gameplay/interactions/interaction_component.tscn" id="2_e5gyi"]
+[ext_resource type="Resource" uid="uid://dgbltbfdxljn0" path="res://source/gameplay/weapons/Greatsword/greatsword_item_data.tres" id="3_uo4ya"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_04mfs"]
+size = Vector3(0.12207031, 0.060546875, 1.619873)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_r5mh8"]
+size = Vector3(0.45092773, 0.09472656, 0.08947754)
+
+[node name="RigidBody3D" type="RigidBody3D" unique_id=790095349]
+
+[node name="DungunGreatsword_Export" parent="." unique_id=847414986 instance=ExtResource("1_l28po")]
+transform = Transform3D(1.9106855e-15, -4.371139e-08, 1, -1, -4.371139e-08, 0, 4.371139e-08, -1, -4.371139e-08, 0, 0, 0.61802006)
+
+[node name="GreatSword_Armature" parent="DungunGreatsword_Export" index="0" unique_id=290874348]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1.0000001, 0, 0, 0)
+
+[node name="Skeleton3D" parent="DungunGreatsword_Export/GreatSword_Armature" index="0" unique_id=1544874643]
+bones/0/position = Vector3(0, 0, 0)
+bones/0/rotation = Quaternion(0, 1.1920929e-07, -2.481542e-23, 1)
+
+[node name="InteractionComponent" parent="." unique_id=1838775594 instance=ExtResource("2_e5gyi")]
+interaction_type = 1
+item_data = ExtResource("3_uo4ya")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=564159309]
+transform = Transform3D(0.9999961, 0, 0, 0, 0.9999896, 0, 0, 0, 0.9999905, 0, 2.6278846e-10, -0.15200266)
+shape = SubResource("BoxShape3D_04mfs")
+
+[node name="CollisionShape3D2" type="CollisionShape3D" parent="." unique_id=1593727727]
+transform = Transform3D(0.9999961, 0, 0, 0, 0.9999896, 0, 0, 0, 0.9999905, 0, 2.6278846e-10, 0.2743544)
+shape = SubResource("BoxShape3D_r5mh8")
+
+[editable path="DungunGreatsword_Export"]

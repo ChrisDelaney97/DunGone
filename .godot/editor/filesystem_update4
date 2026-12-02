@@ -1,5 +1,5 @@
 res://source/audio/bus.tres
-res://source/levels/lvl_sandbox.tscn
+res://source/gameplay/weapons/Greatsword/greatsword.tscn
 res://assets/art/_models/tree_mesh.tres
 res://source/shaders/shaderoverlay.gdshader
 res://assets/art/_models/foliage_mesh.tres
@@ -7,5 +7,5 @@ res://source/gameplay/weapons/Sword/sword_item_data.tres
 res://source/gameplay/weapons/Dagger/dagger_item_data.tres
 res://source/gameplay/weapons/FireStaff/firestaff_item_data.tres
 res://source/shaders/water.gdshader
-res://source/gameplay/player/player.tscn
-res://source/audio/player_audio.gd
+res://source/gameplay/weapons/Greatsword/greatsword_item_data.tres
+res://source/gameplay/weapons/resources/weapon.gd

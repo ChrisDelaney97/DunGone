@@ -24,6 +24,7 @@
 [ext_resource type="PackedScene" uid="uid://ctsuvqtm6hn46" path="res://source/gameplay/weapons/Dagger/dagger_pickup.tscn" id="21_eejgc"]
 [ext_resource type="PackedScene" uid="uid://ckcqrguau0pim" path="res://source/gameplay/weapons/FireStaff/firestaff_pickup.tscn" id="22_1lokg"]
 [ext_resource type="Shader" uid="uid://bg7leqb156v83" path="res://source/shaders/water.gdshader" id="24_wulmx"]
+[ext_resource type="PackedScene" uid="uid://bw7ujwjyqud8u" path="res://source/gameplay/weapons/Greatsword/greatsword_pickup.tscn" id="25_g0n3h"]
 
 [sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_8rgqm"]
 sky_horizon_color = Color(0.66224277, 0.6717428, 0.6867428, 1)
@@ -413,3 +414,6 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -6.293086, 0.044603884, -6.32
 
 [node name="RigidBody3D3" parent="." unique_id=963681162 instance=ExtResource("22_1lokg")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -5.778253, 0.09581879, -6.967729)
+
+[node name="RigidBody3D4" parent="." unique_id=790095349 instance=ExtResource("25_g0n3h")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4.3785853, 0.62659836, -6.743517)

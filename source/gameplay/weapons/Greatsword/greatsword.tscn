@@ -1,0 +1,75 @@
+[gd_scene format=3 uid="uid://de2nktsd1mpxp"]
+
+[ext_resource type="PackedScene" uid="uid://bl78hm875wh63" path="res://assets/art/_models/DungunGreatsword_Export.glb" id="1_rmmvr"]
+[ext_resource type="Script" uid="uid://fr3q6dr5xwim" path="res://source/gameplay/weapons/Greatsword/greatsword.gd" id="2_5ltwb"]
+
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_5ltwb"]
+animation = &"Greatsword_Block_01"
+
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_n6p30"]
+animation = &"Greatsword_Slash_01"
+
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_rulch"]
+animation = &"Greatsword_Slash_03"
+
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_bagln"]
+animation = &"Greatsword_Block"
+
+[sub_resource type="AnimationNodeBlend2" id="AnimationNodeBlend2_dcy6o"]
+
+[sub_resource type="AnimationNodeOneShot" id="AnimationNodeOneShot_bagln"]
+
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_dcy6o"]
+animation = &"Greatsword_Idle_01"
+
+[sub_resource type="AnimationNodeOneShot" id="AnimationNodeOneShot_g2hv3"]
+
+[sub_resource type="AnimationNodeOneShot" id="AnimationNodeOneShot_atd2o"]
+
+[sub_resource type="AnimationNodeBlendTree" id="AnimationNodeBlendTree_gjl8q"]
+graph_offset = Vector2(-1430.6364, -128.54547)
+nodes/output/position = Vector2(280, 100)
+nodes/idle/node = SubResource("AnimationNodeAnimation_dcy6o")
+nodes/idle/position = Vector2(-820, -60)
+nodes/equip/node = SubResource("AnimationNodeOneShot_bagln")
+nodes/equip/position = Vector2(-240, 80)
+"nodes/Animation 2/node" = SubResource("AnimationNodeAnimation_5ltwb")
+"nodes/Animation 2/position" = Vector2(-540, 360)
+nodes/primary/node = SubResource("AnimationNodeOneShot_g2hv3")
+nodes/primary/position = Vector2(-80, 80)
+nodes/secondary/node = SubResource("AnimationNodeOneShot_atd2o")
+nodes/secondary/position = Vector2(80, 100)
+"nodes/Animation 3/node" = SubResource("AnimationNodeAnimation_n6p30")
+"nodes/Animation 3/position" = Vector2(-260, 400)
+"nodes/Animation 4/node" = SubResource("AnimationNodeAnimation_rulch")
+"nodes/Animation 4/position" = Vector2(20, 500)
+nodes/block/node = SubResource("AnimationNodeBlend2_dcy6o")
+nodes/block/position = Vector2(-460, -20)
+nodes/Animation/node = SubResource("AnimationNodeAnimation_bagln")
+nodes/Animation/position = Vector2(-860, 220)
+node_connections = [&"output", 0, &"secondary", &"equip", 0, &"block", &"equip", 1, &"Animation 2", &"primary", 0, &"equip", &"primary", 1, &"Animation 3", &"secondary", 0, &"primary", &"secondary", 1, &"Animation 4", &"block", 0, &"idle", &"block", 1, &"Animation"]
+
+[node name="DungunGreatsword_Export" unique_id=822717613 instance=ExtResource("1_rmmvr")]
+transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, 0, 0, 0)
+script = ExtResource("2_5ltwb")
+
+[node name="GreatSword_Armature" parent="." index="0" unique_id=1376794259]
+transform = Transform3D(-0.17973816, -0.5339936, 0.82616293, -0.5918131, 0.72955334, 0.34279618, -0.7857808, -0.42732045, -0.44715306, -2.0257854, -0.53159547, -0.37663886)
+
+[node name="Skeleton3D" parent="GreatSword_Armature" index="0" unique_id=1992951144]
+bones/0/position = Vector3(-0.015184596, -0.044580907, -0.03211859)
+bones/0/rotation = Quaternion(0.007222025, 0.02145635, -0.033195775, 0.9991925)
+
+[node name="AnimationTree" type="AnimationTree" parent="." index="2" unique_id=677836202]
+tree_root = SubResource("AnimationNodeBlendTree_gjl8q")
+anim_player = NodePath("../AnimationPlayer")
+parameters/equip/active = false
+parameters/equip/internal_active = false
+parameters/equip/request = 0
+parameters/primary/active = false
+parameters/primary/internal_active = false
+parameters/primary/request = 0
+parameters/secondary/active = false
+parameters/secondary/internal_active = false
+parameters/secondary/request = 0
+parameters/block/blend_amount = 0.0

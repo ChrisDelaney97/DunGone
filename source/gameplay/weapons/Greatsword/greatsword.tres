@@ -1,0 +1,17 @@
+[gd_resource type="Resource" script_class="Weapon" format=3 uid="uid://csm5oe4pti0tn"]
+
+[ext_resource type="PackedScene" uid="uid://de2nktsd1mpxp" path="res://source/gameplay/weapons/Greatsword/greatsword.tscn" id="1_epliq"]
+[ext_resource type="Script" uid="uid://bk24h7c6nxytq" path="res://source/gameplay/weapons/resources/weapon.gd" id="1_us01g"]
+
+[resource]
+script = ExtResource("1_us01g")
+name = "Greatsword"
+primary_action_damage = 6
+primary_action_stamina_cost = 15
+primary_action_cooldown = 1.0
+secondary_action_damage = 15
+secondary_action_stamina_cost = 50
+secondary_action_cooldown = 5.0
+model = ExtResource("1_epliq")
+position = Vector3(0.025, 0, 1.3)
+metadata/_custom_type_script = "uid://bk24h7c6nxytq"
